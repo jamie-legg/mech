@@ -59,18 +59,17 @@ MECH_ENV=development PYTHONPATH=. .venv/bin/python scripts/smoke_workbench.py
 
 ## Production
 
-`scripts/deploy-production.sh` is idempotent on `uk` from `/data/mech`. It creates the dedicated
-`mech-workbench` system user/data directory, preserves existing secrets on later runs, registers the
-OAuth client, builds the worker bundle, installs hardened systemd/nginx definitions, and verifies both
-services before moving traffic. It does not restart the 4.4 GB J-space process when only control-plane
-files change; use the existing J-space deployment path when its backend or model configuration changes.
+Production deployments should keep immutable source under `/opt`, mutable state
+under `/var/lib`, and secrets in root-owned environment or credential files
+under `/etc`. The `deploy/` directory contains reviewable service templates;
+adapt hostnames, identities, paths, and OAuth registration to your own
+environment instead of publishing a live host's operational configuration.
 
 The 3090 installer separately creates a locked-down `mech-worker` system identity; research jobs do
 not run as the machine owner's normal account.
 
 RTX 3090 setup: [docs/GPU_3090_SETUP.md](docs/GPU_3090_SETUP.md).
 Agent connection: [docs/AGENT_ACCESS.md](docs/AGENT_ACCESS.md).
-Production runbook: [docs/OPERATIONS.md](docs/OPERATIONS.md).
 Regeneration experiment: [docs/REGENERATION_RC1.md](docs/REGENERATION_RC1.md).
 
 Environment and data boundaries: [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md).
